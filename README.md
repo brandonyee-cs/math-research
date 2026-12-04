@@ -14,10 +14,12 @@ By Brandon Yee, with Claude (Anthropic) as an assistant throughout. See [Method 
 | :--- | :--- | :---: |
 | [Elser's hypercube-halving margin](results/elser-hypercube-margin/) (MathOverflow [448472](https://mathoverflow.net/questions/448472)) | Elser's two definitions of the worst margin agree, plus an explicit lower bound d_n ≥ ((n+1)ⁿ/4ⁿ⁻¹ − 1)^(−1/2) | ✅ |
 | [Chromatic number of KG(10,5,3)](results/kneser-kg10-5-3/) (Alipour–Jafari, [arXiv:2611.04486](https://arxiv.org/abs/2611.04486), case n = 5) | χ(KG(10,5,3)) = 14; as a corollary, 13 is the exact threshold for balanced EF2 allocations of 10 goods | 🖥️ |
-| [Equality in the Pólya bound for Dirichlet trees](results/dirichlet-tree-polya-equality/) (Harrell–Kennedy–Ramos, [arXiv:2603.26172](https://arxiv.org/abs/2603.26172), Open Problem 1.12(3)) | λ_k = π²k²/L² exactly when every edge length is a multiple of L/k (trees without degree-2 vertices) | ⬜ |
+| [Equality in the Pólya bound for Dirichlet trees](results/dirichlet-tree-polya-equality/) (Harrell–Kennedy–Ramos, [arXiv:2603.26172](https://arxiv.org/abs/2603.26172), Open Problem 1.12(3)) | λ_k = π²k²/L² exactly when every edge length is a multiple of L/k (trees without degree-2 vertices). Lean proves the core argument (Steps 3–4) without `sorry`, assuming the eigenvalue-counting formula as a hypothesis | 🟡 |
 
-None of these written or computer-assisted proofs has yet been checked by a human expert. The Lean proof does not
-depend on a reviewer; whether its statement matches the question is argued in the project's PROOF.md.
+None of these written or computer-assisted proofs has yet been checked by a human expert. The Lean proofs do not
+depend on a reviewer; whether their statements match the questions is argued in each project's PROOF.md. For the
+Dirichlet-tree result, the spectral input (standard quantum-graph theory not in Mathlib) is an explicit hypothesis, so
+the Lean part is conditional on it.
 
 ## Formal proofs of known results (google-deepmind/formal-conjectures)
 
