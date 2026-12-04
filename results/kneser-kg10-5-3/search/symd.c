@@ -1,0 +1,94 @@
+// Cover search with symmetry breaking at levels 2..DMAX (see notes in sym.c).
+// At level d<=DMAX: H_d = elements of Stab(F0) fixing every chosen family; branch only on the
+// min-index family of each H_d-orbit among candidates; no index tie-rule w.r.t. the previous level.
+#include <stdio.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+#define NV 252
+typedef struct { uint64_t w[4]; } bs;
+static bs *F; static int *sz; static long NF; static long prefix[32];
+static int q, DMAX; static long nodes=0, sols=0; static long chosen[64]; static long lo; static int vmask[NV]; static int vidx[1024];
+static uint8_t *G; static long NG; // group elements as vertex permutations, NG x 252
+static inline int cnt(const bs*a){return __builtin_popcountll(a->w[0])+__builtin_popcountll(a->w[1])+__builtin_popcountll(a->w[2])+__builtin_popcountll(a->w[3]);}
+static inline int gain(const bs*f,const bs*c){return __builtin_popcountll(f->w[0]&~c->w[0])+__builtin_popcountll(f->w[1]&~c->w[1])+__builtin_popcountll(f->w[2]&~c->w[2])+__builtin_popcountll(f->w[3]&~c->w[3]);}
+static int cmpbs(const bs*a,const bs*b){for(int i=3;i>=0;i--){if(a->w[i]!=b->w[i])return a->w[i]<b->w[i]?-1:1;}return 0;}
+static int cmpsz(const void*a,const void*b){int d=cnt((const bs*)b)-cnt((const bs*)a); if(d) return d; return cmpbs(a,b);}
+static long findfam(const bs*x){ int s=cnt(x); long L=(s+1<32)?prefix[s+1]:0, R=prefix[s]-1; while(L<=R){long M=(L+R)/2;int c=cmpbs(&F[M],x); if(!c) return M; if(c<0) L=M+1; else R=M-1;} return -1; }
+static inline void img(const uint8_t*p,const bs*x,bs*y){memset(y,0,sizeof *y);for(int w=0;w<4;w++){uint64_t m=x->w[w];while(m){int b=__builtin_ctzll(m);m&=m-1;int u=p[w*64+b];y->w[u>>6]|=1ULL<<(u&63);}}}
+static void report(int c){ sols++; if(sols<=5){printf("SOLUTION q=%d:",q);for(int i=0;i<c;i++)printf(" %ld(%d)",chosen[i],sz[chosen[i]]);printf("\n");fflush(stdout);} if(getenv("STOPFIRST")){printf("nodes %ld\n",nodes);exit(0);} }
+static int bound_ok(const bs*cov,int r,int gmin,int gprev,int cv){ long end=prefix[gmin]; int hist[32]={0};
+  for(long i=lo;i<end;i++){int g=gain(&F[i],cov); if(g>=gmin && g<=gprev) hist[g]++;}
+  int b=0,left=r; for(int g=gprev;g>=gmin&&left>0;g--){int t=hist[g]<left?hist[g]:left;b+=t*g;left-=t;} return b>=NV-cv; }
+static void rec(bs cov, int c, int gprev, long iprev){
+  nodes++; int cv=cnt(&cov);
+  if(cv==NV){ report(c); return; }
+  int r=q-c; if(r<=0) return;
+  int gmin=(NV-cv+r-1)/r; if(gmin>gprev) return;
+  if(!bound_ok(&cov,r,gmin,gprev,cv)) return;
+  long end=prefix[gmin];
+  for(long i=lo;i<end;i++){
+    int g=gain(&F[i],&cov); if(g<gmin||g>gprev) continue; if(g==gprev && i<=iprev) continue;
+    bs c2; for(int w=0;w<4;w++) c2.w[w]=cov.w[w]|F[i].w[w]; chosen[c]=i; rec(c2,c+1,g,i);
+  }
+}
+// symmetric levels: H = list of group element indices fixing all chosen families
+static void srec(bs cov, int c, int gprev, long *H, long nH){
+  nodes++; int cv=cnt(&cov);
+  if(cv==NV){ report(c); return; }
+  int r=q-c; if(r<=0) return;
+  int gmin=(NV-cv+r-1)/r; if(gmin>gprev) return;
+  if(!bound_ok(&cov,r,gmin,gprev,cv)) return;
+  long end=prefix[gmin];
+  long *H2=malloc(nH*sizeof(long));
+  for(long i=lo;i<end;i++){
+    int g=gain(&F[i],&cov); if(g<gmin||g>gprev) continue;
+    // is i the min index in its H-orbit?
+    int isrep=1; for(long h=0;h<nH&&isrep;h++){bs y; img(G+H[h]*NV,&F[i],&y); long j=findfam(&y); if(j<0){printf("BUG image\n");exit(1);} if(j<i) isrep=0;}
+    if(!isrep) continue;
+    bs c2; for(int w=0;w<4;w++) c2.w[w]=cov.w[w]|F[i].w[w]; chosen[c]=i;
+    if(c+1<DMAX){ long n2=0; for(long h=0;h<nH;h++){bs y; img(G+H[h]*NV,&F[i],&y); if(!cmpbs(&y,&F[i])) H2[n2++]=H[h];} srec(c2,c+1,g,H2,n2); }
+    else rec(c2,c+1,g,-1);
+    if(c==1){printf(" level2 rep %ld size %d gain %d: cumulative nodes %ld\n",i,sz[i],g,nodes);fflush(stdout);}
+  }
+  free(H2);
+}
+static void addperm(const int*p,int comp){ uint8_t *e=G+NG*NV; for(int v=0;v<NV;v++){int a=vmask[v],im=0;for(int t=0;t<10;t++)if(a>>t&1)im|=1<<p[t]; if(comp)im^=1023; e[v]=vidx[im];} NG++; }
+static int perms5[120][5],np5=0; static void gen5(int*a,int k){ if(k==5){memcpy(perms5[np5++],a,5*sizeof(int));return;} for(int i=k;i<5;i++){int t=a[k];a[k]=a[i];a[i]=t;gen5(a,k+1);t=a[k];a[k]=a[i];a[i]=t;} }
+int main(int argc,char**argv){
+  q=atoi(argv[1]); int mode=atoi(argv[2]); DMAX=atoi(argv[3]);
+  int n=0; for(int m=0;m<1024;m++) if(__builtin_popcount(m)==5){vidx[m]=n;vmask[n++]=m;}
+  FILE*f=fopen("fams.bin","rb"); fseek(f,0,SEEK_END); NF=ftell(f)/sizeof(bs); rewind(f);
+  F=malloc(NF*sizeof(bs)); if(fread(F,sizeof(bs),NF,f)!=NF) return 1; fclose(f);
+  qsort(F,NF,sizeof(bs),cmpsz); sz=malloc(NF*sizeof(int)); for(long i=0;i<NF;i++) sz[i]=cnt(&F[i]);
+  for(int s=0;s<32;s++){prefix[s]=0; for(long i=0;i<NF;i++) if(sz[i]>=s) prefix[s]=i+1;}
+  long first=(mode==0)?0:prefix[22];
+  G=malloc((long)60000*NV); NG=0;
+  int base[5]={0,1,2,3,4}; gen5(base,0);
+  if(mode==0){
+    int S=-1; for(int v=0;v<NV;v++) if(F[0].w[v/64]>>(v%64)&1){int ok=1; for(int u=0;u<NV;u++) if(F[0].w[u/64]>>(u%64)&1) if(__builtin_popcount(vmask[u]&vmask[v])<4) ok=0; if(ok) S=vmask[v];}
+    int a[5],b[5],na=0,nb=0; for(int t=0;t<10;t++) if(S>>t&1) a[na++]=t; else b[nb++]=t;
+    for(int x=0;x<120;x++) for(int y=0;y<120;y++){ int p[10],p2[10];
+      for(int i=0;i<5;i++){p[a[i]]=a[perms5[x][i]]; p[b[i]]=b[perms5[y][i]]; p2[a[i]]=b[perms5[y][i]]; p2[b[i]]=a[perms5[x][i]];}
+      addperm(p,0); addperm(p2,1); }
+    lo=0;
+  } else {
+    int all=1023, any=0; for(int v=0;v<NV;v++) if(F[first].w[v/64]>>(v%64)&1){all&=vmask[v]; any|=vmask[v];}
+    int T = (__builtin_popcount(all)==3)? all : (1023^any);
+    int a[3],b[7],na=0,nb=0; for(int t=0;t<10;t++) if(T>>t&1) a[na++]=t; else b[nb++]=t;
+    // all permutations of a (6) x permutations of b (5040)
+    int pa[6][3]={{0,1,2},{0,2,1},{1,0,2},{1,2,0},{2,0,1},{2,1,0}};
+    int pb[7]={0,1,2,3,4,5,6};
+    // iterate permutations of 7 via next_permutation
+    do { for(int x=0;x<6;x++){int p[10]; for(int i=0;i<3;i++)p[a[i]]=a[pa[x][i]]; for(int i=0;i<7;i++)p[b[i]]=b[pb[i]]; addperm(p,0);} 
+      int i=5; while(i>=0&&pb[i]>pb[i+1])i--; if(i<0)break; int j=6; while(pb[j]<pb[i])j--; int t=pb[i];pb[i]=pb[j];pb[j]=t; for(int l=i+1,r=6;l<r;l++,r--){t=pb[l];pb[l]=pb[r];pb[r]=t;} } while(1);
+    lo=prefix[22];
+  }
+  // check every element fixes F[first] and is a bijection
+  for(long h=0;h<NG;h++){bs y; img(G+h*NV,&F[first],&y); if(cmpbs(&y,&F[first])){printf("element %ld does not fix F0\n",h);return 1;}}
+  printf("group order %ld, DMAX %d\n",NG,DMAX); fflush(stdout);
+  long *H=malloc(NG*sizeof(long)); for(long h=0;h<NG;h++) H[h]=h;
+  bs cov=F[first]; chosen[0]=first;
+  srec(cov,1,sz[first],H,NG);
+  printf("q=%d mode=%d DMAX=%d nodes=%ld solutions=%ld\n",q,mode,DMAX,nodes,sols);
+}

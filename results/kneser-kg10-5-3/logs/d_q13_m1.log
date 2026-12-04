@@ -1,0 +1,7 @@
+group order 30240, DMAX 4
+ level2 rep 267 size 21 gain 20: cumulative nodes 86
+ level2 rep 372 size 21 gain 21: cumulative nodes 1308630
+ level2 rep 390 size 21 gain 21: cumulative nodes 1463335
+ level2 rep 435 size 21 gain 21: cumulative nodes 1775595
+ level2 rep 491 size 21 gain 21: cumulative nodes 1887174
+q=13 mode=1 DMAX=4 nodes=1887174 solutions=0

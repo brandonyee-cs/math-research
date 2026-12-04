@@ -1,0 +1,63 @@
+group order 28800, DMAX 4, target 252, part 0/7 at level 4
+  split #0 (level 4) fam 102 size 26 gain 22: nodes 36
+  split #7 (level 4) fam 162 size 26 gain 22: nodes 37
+  split #14 (level 4) fam 230 size 26 gain 22: nodes 30
+  split #21 (level 4) fam 452 size 21 gain 21: nodes 1
+  split #28 (level 4) fam 488 size 21 gain 21: nodes 1
+  split #35 (level 4) fam 137 size 26 gain 22: nodes 1
+  split #42 (level 4) fam 152 size 26 gain 22: nodes 1
+  split #49 (level 4) fam 424 size 21 gain 21: nodes 1
+  split #56 (level 4) fam 456 size 21 gain 21: nodes 1
+  split #63 (level 4) fam 83 size 26 gain 22: nodes 29
+  split #70 (level 4) fam 476 size 21 gain 21: nodes 1
+  split #77 (level 4) fam 314 size 21 gain 21: nodes 1
+ level2 rep 11 size 26 gain 22: cumulative nodes 151
+  split #84 (level 4) fam 159 size 26 gain 22: nodes 112
+  split #91 (level 4) fam 251 size 26 gain 22: nodes 22
+  split #98 (level 4) fam 76 size 26 gain 22: nodes 76
+  split #105 (level 4) fam 155 size 26 gain 22: nodes 22
+  split #112 (level 4) fam 437 size 21 gain 21: nodes 1
+  split #119 (level 4) fam 97 size 26 gain 22: nodes 140
+  split #126 (level 4) fam 121 size 26 gain 22: nodes 35
+  split #133 (level 4) fam 232 size 26 gain 22: nodes 35
+  split #140 (level 4) fam 425 size 21 gain 21: nodes 1
+  split #147 (level 4) fam 117 size 26 gain 22: nodes 74
+  split #154 (level 4) fam 206 size 26 gain 22: nodes 50
+  split #161 (level 4) fam 437 size 21 gain 21: nodes 1
+  split #168 (level 4) fam 81 size 26 gain 22: nodes 80
+  split #175 (level 4) fam 147 size 26 gain 22: nodes 1
+  split #182 (level 4) fam 167 size 26 gain 22: nodes 138
+  split #189 (level 4) fam 419 size 21 gain 21: nodes 1
+  split #196 (level 4) fam 123 size 26 gain 22: nodes 327
+  split #203 (level 4) fam 154 size 26 gain 22: nodes 74
+  split #210 (level 4) fam 176 size 26 gain 26: nodes 235
+  split #217 (level 4) fam 213 size 26 gain 26: nodes 27
+  split #224 (level 4) fam 425 size 21 gain 21: nodes 1
+  split #231 (level 4) fam 491 size 21 gain 21: nodes 1
+  split #238 (level 4) fam 45 size 26 gain 22: nodes 99
+  split #245 (level 4) fam 212 size 26 gain 26: nodes 27
+  split #252 (level 4) fam 35 size 26 gain 22: nodes 34
+  split #259 (level 4) fam 137 size 26 gain 22: nodes 1
+  split #266 (level 4) fam 237 size 26 gain 22: nodes 29
+  split #273 (level 4) fam 80 size 26 gain 22: nodes 82
+  split #280 (level 4) fam 185 size 26 gain 22: nodes 43
+  split #287 (level 4) fam 116 size 26 gain 22: nodes 62
+  split #294 (level 4) fam 427 size 21 gain 20: nodes 1
+  split #301 (level 4) fam 486 size 21 gain 20: nodes 1
+ level2 rep 46 size 26 gain 26: cumulative nodes 2000
+  split #308 (level 4) fam 144 size 26 gain 22: nodes 96
+  split #315 (level 4) fam 213 size 26 gain 22: nodes 16
+  split #322 (level 4) fam 464 size 21 gain 21: nodes 1
+  split #329 (level 4) fam 124 size 26 gain 22: nodes 50
+  split #336 (level 4) fam 164 size 26 gain 22: nodes 78
+  split #343 (level 4) fam 42 size 26 gain 22: nodes 33
+  split #350 (level 4) fam 462 size 21 gain 21: nodes 1
+  split #357 (level 4) fam 166 size 26 gain 22: nodes 84
+  split #364 (level 4) fam 20 size 26 gain 22: nodes 37
+  split #371 (level 4) fam 371 size 21 gain 21: nodes 1
+ level2 rep 226 size 26 gain 26: cumulative nodes 2404
+  split #378 (level 4) fam 20 size 26 gain 22: nodes 53
+ level2 rep 251 size 26 gain 26: cumulative nodes 2460
+ level2 rep 278 size 21 gain 21: cumulative nodes 2467
+ level2 rep 472 size 21 gain 21: cumulative nodes 2470
+q=12 mode=0 DMAX=4 nodes=2470 solutions=0 lpcalls=1905 lpcuts=1787 LPDEPTH=99 rcfdrop=64961302

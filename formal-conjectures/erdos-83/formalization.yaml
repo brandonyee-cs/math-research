@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The extremal family for Erdős Problem 83 (2-intersecting 2n-subsets of [4n]), in Lean 4"
+  description: >-
+    A Lean 4 / Mathlib proof of Erdos83.erdos_83.variants.extremal from google-deepmind/formal-conjectures: for every
+    n there is a family of 2n-element subsets of [4n], any two meeting in at least two points, with exactly
+    (C(4n,2n) - C(2n,n)^2)/2 members. The family is all 2n-subsets with at least n+1 elements in the first half [2n];
+    two members share at least two points of [2n]. The half-swap i -> i +- 2n maps it bijectively onto the family with
+    at most n-1 elements in [2n], and the family with exactly n elements in [2n] has C(2n,n)^2 members. Only the
+    standard axioms propext, Classical.choice and Quot.sound are used.
+  authors:
+    - "Brandon Yee"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Brandon Yee"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05"]
+
+sources:
+  - title: "Erdős Problem 83"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/83"
+    type: "web page"
+    location: "https://www.erdosproblems.com/83"
+    relationship: "formalizes"
+    note: "States that the bound is attained by the family of 2n-subsets with at least n+1 elements from [2n]."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/2ece089890530525e884784c41edb16a08e065e4/FormalConjectures/ErdosProblems/83.lean"
+    relationship: "builds-on"
+    note: >-
+      Challenge.lean copies the statement erdos_83.variants.extremal verbatim; upstream it is sorry. (The matching
+      upper bound erdos_83 is linked upstream to a proof in plby/lean-proofs; this package proves only the
+      extremal construction.)
+
+status:
+  scope: "Complete for the extremal variant (attainment). The upper bound erdos_83 is not addressed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos83.erdos_83.variants.extremal"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: "Lean 4.33.1 / Mathlib against formal-conjectures 2ece0898 for development; port to Lean v4.35.0 / Mathlib v4.35.0; lake comparator run locally"
+      prompting_notes: "The Lean proof was written by Claude Code. An independent Claude subagent that had not seen the work reviewed it adversarially (recompiled, re-typed the statement by hand, checked fidelity)."
+  spend_usd: "subscription-based usage"
+  notes: >-
+    The proof was produced by an AI agent and reviewed by AI reviewers; no human has read the Lean source line by
+    line. The responsible maintainer owns the submission and takes responsibility for the claim.
+
+fidelity:
+  divergences: >-
+    None: the challenge statement is a verbatim copy of the formal-conjectures declaration at commit 2ece0898
+    (category/AMS attributes omitted).
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["Independent adversarial AI review (Claude subagent that had not seen the work); no human review"]
+  notes: "No human has read the Lean source line by line."
+
+alignment:
+  namespace: "Erdos83"
+  statements:
+    - source: "Erdős Problem 83: the bound is attained by the majority-in-[2n] family"
+      lean: "Erdos83.erdos_83.variants.extremal"
+      module: "Solution"
+      status: "proved"
+      note: "Equal to the formal-conjectures declaration of the same name."

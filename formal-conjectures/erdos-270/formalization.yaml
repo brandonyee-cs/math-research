@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Irrationality of the sum of n!/(2n)! (Erdős Problem 270, linear case), in Lean 4"
+  description: >-
+    A Lean 4 / Mathlib proof of Erdos270.erdos_270.variants.linear from google-deepmind/formal-conjectures: the series
+    sum_n 1/((n+1)(n+2)...(2n)) = sum_n n!/(2n)! is irrational. With d(n) = (n+2)(n+3)...(2n+2), the n-th term is
+    1/d(n), d(n+1) = 2(2n+3) d(n), so d(n) divides d(N) for n <= N and the tail after N is at most 1/((4N+5) d(N)).
+    If the sum were a/b, then b d(N) times the tail would be a nonzero integer of absolute value below 1 once
+    N >= |b|. Only the standard axioms propext, Classical.choice and Quot.sound are used.
+  authors:
+    - "Brandon Yee"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Brandon Yee"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J72"]
+
+sources:
+  - title: "Solution of the linear case of Erdős Problem 270 (forum post)"
+    authors:
+      - "Vjekoslav Kovač"
+    id: "https://www.erdosproblems.com/forum/thread/270#post-7469"
+    type: "web page"
+    location: "https://www.erdosproblems.com/forum/thread/270#post-7469"
+    relationship: "formalizes"
+    note: "Observes that the case f(n) = n gives an irrational sum."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem 270"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/270"
+    type: "web page"
+    location: "https://www.erdosproblems.com/270"
+    relationship: "background"
+    note: "Problem statement."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/2ece089890530525e884784c41edb16a08e065e4/FormalConjectures/ErdosProblems/270.lean"
+    relationship: "builds-on"
+    note: >-
+      Challenge.lean copies the definition series and the statement erdos_270.variants.linear verbatim; upstream the
+      statement is sorry. (The main statement erdos_270 and the every_value variant are linked upstream to proofs in
+      plby/lean-proofs; this package proves only the linear case.)
+
+status:
+  scope: "Complete for the linear case f(n) = n. The main statement, every_value and the open monotone variant are not addressed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos270.erdos_270.variants.linear"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: "Lean 4.33.1 / Mathlib against formal-conjectures 2ece0898 for development; port to Lean v4.35.0 / Mathlib v4.35.0; lake comparator run locally"
+      prompting_notes: "The Lean proof was written by Claude Code. An independent Claude subagent that had not seen the work reviewed it adversarially (recompiled, re-typed the statement by hand, checked fidelity)."
+  spend_usd: "subscription-based usage"
+  notes: >-
+    The proof was produced by an AI agent and reviewed by AI reviewers; no human has read the Lean source line by
+    line. The responsible maintainer owns the submission and takes responsibility for the claim.
+
+fidelity:
+  divergences: >-
+    None: the challenge definition and statement are verbatim copies of the formal-conjectures declarations at
+    commit 2ece0898 (category/AMS attributes omitted).
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["Independent adversarial AI review (Claude subagent that had not seen the work); no human review"]
+  notes: "No human has read the Lean source line by line."
+
+alignment:
+  namespace: "Erdos270"
+  statements:
+    - source: "Kovač (2026): the sum of n!/(2n)! is irrational"
+      lean: "Erdos270.erdos_270.variants.linear"
+      module: "Solution"
+      status: "proved"
+      note: "Equal to the formal-conjectures declaration of the same name."

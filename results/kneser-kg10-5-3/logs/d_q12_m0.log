@@ -1,0 +1,8 @@
+group order 28800, DMAX 4
+ level2 rep 11 size 26 gain 22: cumulative nodes 371998
+ level2 rep 46 size 26 gain 26: cumulative nodes 6298131
+ level2 rep 226 size 26 gain 26: cumulative nodes 6764524
+ level2 rep 251 size 26 gain 26: cumulative nodes 6794138
+ level2 rep 278 size 21 gain 21: cumulative nodes 6794162
+ level2 rep 472 size 21 gain 21: cumulative nodes 6794166
+q=12 mode=0 DMAX=4 nodes=6794166 solutions=0

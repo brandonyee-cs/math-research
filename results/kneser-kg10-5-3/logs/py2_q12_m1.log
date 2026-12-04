@@ -1,0 +1,4 @@
+maximal families 1078812 sizes [7, 10, 12, 14, 18, 21, 26] 33 s
+group order 30240
+level-2 representatives with gain >= 21 : 4
+q=12 mode=1 symlevels=3 nodes=14 solutions=0 time=14s

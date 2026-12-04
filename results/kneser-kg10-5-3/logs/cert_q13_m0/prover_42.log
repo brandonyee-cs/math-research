@@ -1,0 +1,63 @@
+group order 28800, DMAX 4, target 252, part 42/100 at level 4
+  split #42 (level 4) fam 470 size 21 gain 21: nodes 10519
+  split #142 (level 4) fam 80 size 26 gain 19: nodes 1336
+ level2 rep 11 size 26 gain 22: cumulative nodes 11867
+  split #242 (level 4) fam 421 size 21 gain 21: nodes 99632
+  split #342 (level 4) fam 24979 size 18 gain 18: nodes 6409
+  split #442 (level 4) fam 32860 size 18 gain 18: nodes 884
+  split #542 (level 4) fam 20101 size 18 gain 18: nodes 714
+  split #642 (level 4) fam 25268 size 18 gain 18: nodes 3637
+  split #742 (level 4) fam 97 size 26 gain 22: nodes 798797
+  split #842 (level 4) fam 14027 size 18 gain 18: nodes 2772
+  split #942 (level 4) fam 17023 size 18 gain 18: nodes 9650
+  split #1042 (level 4) fam 25233 size 18 gain 18: nodes 7601
+  split #1142 (level 4) fam 30197 size 18 gain 18: nodes 497
+  split #1242 (level 4) fam 30694 size 18 gain 18: nodes 933
+  split #1342 (level 4) fam 33463 size 18 gain 18: nodes 903
+  split #1442 (level 4) fam 444 size 21 gain 18: nodes 1983
+  split #1542 (level 4) fam 28214 size 18 gain 18: nodes 1037
+  split #1642 (level 4) fam 33813 size 18 gain 18: nodes 1
+  split #1742 (level 4) fam 10108 size 18 gain 18: nodes 9557
+  split #1842 (level 4) fam 18982 size 18 gain 18: nodes 2978
+  split #1942 (level 4) fam 24194 size 18 gain 18: nodes 4887
+  split #2042 (level 4) fam 24437 size 18 gain 18: nodes 3405
+  split #2142 (level 4) fam 26065 size 18 gain 18: nodes 586
+  split #2242 (level 4) fam 26243 size 18 gain 18: nodes 623
+  split #2342 (level 4) fam 77 size 26 gain 22: nodes 1276915
+  split #2442 (level 4) fam 19483 size 18 gain 18: nodes 24859
+  split #2542 (level 4) fam 25095 size 18 gain 18: nodes 54509
+  split #2642 (level 4) fam 25805 size 18 gain 18: nodes 20333
+  split #2742 (level 4) fam 26826 size 18 gain 18: nodes 7965
+  split #2842 (level 4) fam 30511 size 18 gain 18: nodes 2312
+  split #2942 (level 4) fam 13 size 26 gain 18: nodes 597
+  split #3042 (level 4) fam 30216 size 18 gain 18: nodes 2736
+  split #3142 (level 4) fam 2107 size 18 gain 18: nodes 2223
+  split #3242 (level 4) fam 24842 size 18 gain 18: nodes 500
+  split #3342 (level 4) fam 29910 size 18 gain 18: nodes 976
+  split #3442 (level 4) fam 26040 size 18 gain 18: nodes 2258
+  split #3542 (level 4) fam 22553 size 18 gain 18: nodes 1
+  split #3642 (level 4) fam 428 size 21 gain 21: nodes 2875
+  split #3742 (level 4) fam 23662 size 18 gain 18: nodes 1
+  split #3842 (level 4) fam 25681 size 18 gain 18: nodes 1
+  split #3942 (level 4) fam 26714 size 18 gain 18: nodes 1576
+  split #4042 (level 4) fam 30445 size 18 gain 18: nodes 1
+  split #4142 (level 4) fam 32268 size 18 gain 18: nodes 332
+  split #4242 (level 4) fam 26771 size 18 gain 18: nodes 1
+  split #4342 (level 4) fam 29725 size 18 gain 18: nodes 181
+ level2 rep 46 size 26 gain 26: cumulative nodes 2370521
+  split #4442 (level 4) fam 22789 size 18 gain 18: nodes 5087
+  split #4542 (level 4) fam 25738 size 18 gain 18: nodes 427
+  split #4642 (level 4) fam 131 size 26 gain 22: nodes 43155
+  split #4742 (level 4) fam 18981 size 18 gain 18: nodes 886
+  split #4842 (level 4) fam 24379 size 18 gain 18: nodes 622
+  split #4942 (level 4) fam 30800 size 18 gain 18: nodes 715
+  split #5042 (level 4) fam 26041 size 18 gain 18: nodes 5110
+  split #5142 (level 4) fam 23647 size 18 gain 18: nodes 328
+  split #5242 (level 4) fam 25281 size 18 gain 18: nodes 1
+ level2 rep 226 size 26 gain 26: cumulative nodes 2426859
+ level2 rep 251 size 26 gain 26: cumulative nodes 2426862
+  split #5342 (level 4) fam 138 size 26 gain 19: nodes 1
+ level2 rep 278 size 21 gain 21: cumulative nodes 2426875
+  split #5442 (level 4) fam 36 size 26 gain 19: nodes 1
+ level2 rep 472 size 21 gain 21: cumulative nodes 2426882
+q=13 mode=0 DMAX=4 nodes=2426882 solutions=0 lpcalls=1717364 lpcuts=1709156 LPDEPTH=99 rcfdrop=5163047611

@@ -1,0 +1,21 @@
+group order 28800, DMAX 4, target 252, part 2/3 at level 3
+  split #2 (level 3) fam 147 size 26 gain 22: nodes 393
+  split #5 (level 3) fam 417 size 21 gain 21: nodes 41
+  split #8 (level 3) fam 487 size 21 gain 21: nodes 2
+ level2 rep 11 size 26 gain 22: cumulative nodes 438
+  split #11 (level 3) fam 70 size 26 gain 22: nodes 14786
+  split #14 (level 3) fam 116 size 26 gain 26: nodes 349949
+  split #17 (level 3) fam 228 size 26 gain 22: nodes 9081
+  split #20 (level 3) fam 287 size 21 gain 21: nodes 26
+  split #23 (level 3) fam 477 size 21 gain 21: nodes 5
+ level2 rep 46 size 26 gain 26: cumulative nodes 374286
+  split #26 (level 3) fam 73 size 26 gain 22: nodes 1638
+  split #29 (level 3) fam 309 size 21 gain 21: nodes 5
+ level2 rep 226 size 26 gain 26: cumulative nodes 375930
+ level2 rep 251 size 26 gain 26: cumulative nodes 375931
+  split #32 (level 3) fam 313 size 21 gain 21: nodes 7
+  split #35 (level 3) fam 419 size 21 gain 21: nodes 1
+ level2 rep 278 size 21 gain 21: cumulative nodes 375940
+  split #38 (level 3) fam 360 size 21 gain 21: nodes 3
+ level2 rep 472 size 21 gain 21: cumulative nodes 375944
+q=12 mode=0 DMAX=4 nodes=375944 solutions=0

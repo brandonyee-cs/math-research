@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos97.erdos_97.variants.three_equidistant"
+  ],
+  "definition_names": [
+    "EuclideanGeometry.ConvexIndep",
+    "Erdos97.HasNEquidistantPointsAt",
+    "Erdos97.HasNEquidistantPointsOn",
+    "Erdos97.HasNEquidistantProperty"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,15 @@
+fams.bin
+search/bk
+search/greedy
+search/sym
+search/symd
+search/fast2
+search/fast2k
+search/fast5
+search/fast6
+search/fast7
+search/ctrl
+search/ctrl5
+search/cert/certcheck
+logs/*/locks/
+__pycache__/

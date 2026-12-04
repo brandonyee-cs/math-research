@@ -1,0 +1,7 @@
+F0 = 21-family, T mask 896 (co-star)
+orbits of Stab(F0) on families: 270
+ rep 372 size 21 gain 21: nodes 620
+ rep 390 size 21 gain 21: nodes 536
+ rep 435 size 21 gain 21: nodes 166
+ rep 491 size 21 gain 21: nodes 1
+q=12 mode=1 part 0/1 nodes=1324 solutions=0

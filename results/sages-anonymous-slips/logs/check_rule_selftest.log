@@ -1,0 +1,8 @@
+appendixA_5R4E.json    model E: PASS  {'views': 100, 'compatible_set_sizes': {6: 100}, 'symbols_used': [1, 2, 3, 4], 'collisions': 0}
+appendixB_5R3L.json    model L: PASS  {'views': 220, 'compatible_set_sizes': {6: 40, 2: 180}, 'symbols_used': [1, 2, 3], 'collisions': 0}
+appendixA lifted to L-model: PASS
+single-entry corruptions of appendix A that fail: 20 / 20
+appendix A with 4->1 merged (3 symbols): FAIL
+appendix A with 4->2 merged (3 symbols): FAIL
+appendix A with 4->3 merged (3 symbols): FAIL
+random 2-symbol E-rules failing: 200 / 200

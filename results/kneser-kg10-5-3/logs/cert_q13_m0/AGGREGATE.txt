@@ -1,0 +1,3 @@
+parts 100, checked nodes 107850866, FULL paths 5444, SKIP paths 5444, SKIP without FULL 0, problems 0
+parameters: q=13 mode=0 DMAX=4 K=4
+ALL PARTS VERIFIED
