@@ -6,7 +6,7 @@ This repository contains a proof, checked in Lean 4, of an answer to MathOverflo
 possible way?
 
 
-![The cube split by the coordinate plane (margin 1) and by the diagonal plane (margin 1/√3), then the exact values against the proved bound](figures/hypercube.gif)
+![The cube split by the coordinate plane (margin 1) and by the diagonal plane (margin 1/√3)](figures/hypercube.gif)
 
 ## The problem and the result
 

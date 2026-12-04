@@ -1,8 +1,8 @@
 """Animated explainer for MathOverflow 448472 (worst margin when halving the hypercube).
 
 Scenes: (A) the cube {-1,1}^3 split by a coordinate plane, best margin 1; (B) the plane turns to
-the diagonal split; (C) the diagonal split, whose best margin is 1/sqrt(3) = d_3; (D) the exact
-values 1/d_n^2 for n <= 6 against the proved bound. Run: python make_gif.py out.gif
+the diagonal split; (C) the diagonal split, whose best margin is 1/sqrt(3) = d_3; (D) the same picture with the
+theorem proved in Lean. Run: python make_gif.py out.gif
 """
 import itertools
 import sys
@@ -21,7 +21,7 @@ POS, NEG, PLANE, ACC = "#ff7b72", "#58a6ff", "#f2cc60", "#3fb950"
 V = np.array(list(itertools.product([-1, 1], repeat=3)), dtype=float)
 EDGES = [(i, j) for i in range(8) for j in range(i + 1, 8) if np.sum(V[i] != V[j]) == 1]
 
-N_A, N_B, N_C, N_D = 45, 30, 55, 70
+N_A, N_B, N_C, N_D = 45, 30, 50, 55
 TOTAL = N_A + N_B + N_C + N_D
 n0 = np.array([1.0, 0.0, 0.0])
 n1 = np.ones(3) / np.sqrt(3)
@@ -134,14 +134,13 @@ def frame(f):
             cap.set_text("Worst split: the best margin is only 1/√3, so d₃ = 1/√3")
             cap2.set_text("The plane x + y + z = 0 cuts the cube in a hexagon")
     else:
-        ax3.set_visible(False); ax2.set_visible(True)
-        t = (f - N_A - N_B - N_C) / (N_D - 1)
-        draw_plot(t)
+        ax3.set_visible(True); ax2.set_visible(False)
+        draw_cube(f, n1, True)
         title.set_text("Proved in Lean 4 for every n")
         sub.set_text(r"$d_n = \min\{1/\Vert m^{-1}e\Vert : m$ a $\pm1$ matrix$\}$   and   "
                      r"$d_n \geq ((n{+}1)^n/4^{n-1}-1)^{-1/2}$")
         cap.set_text("Answers MathOverflow 448472 (V. Elser)")
-        cap2.set_text("Bound is exact for n = 1 and n = 3")
+        cap2.set_text("Exact values: 1/dₙ² = 1, 1, 3, 7, 19, 59 for n ≤ 6")
     return []
 
 
