@@ -5,6 +5,9 @@ This repository contains a proof, checked in Lean 4, of an answer to MathOverflo
 {−1, 1}ⁿ must a hyperplane through the origin come, at best, when it splits the cube in the worst
 possible way?
 
+
+![The cube split by the coordinate plane (margin 1) and by the diagonal plane (margin 1/√3), then the exact values against the proved bound](figures/hypercube.gif)
+
 ## The problem and the result
 
 Let C_n = {−1, 1}ⁿ and e = (1, …, 1). Each hyperplane through 0 that misses C_n splits it into two
